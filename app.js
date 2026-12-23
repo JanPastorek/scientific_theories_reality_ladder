@@ -255,6 +255,7 @@ function renderSheet(id, at){
       <span><b>length</b>${esc(t.scale.len)}</span>
       <span><b>energy</b>${esc(t.scale.en)}</span>
       <span><b>relations</b>${inn.length} in · ${out.length} out</span>
+      <button class="cp onmap" data-onmap="${id}">Show on the map</button>
       ${h?`<span><b>experiments</b>${h.exps.length}</span><span><b>assumptions</b>${h.assume.length}</span>`:''}
     </div>
   </div>
@@ -337,59 +338,6 @@ function renderSheet(id, at){
 const _md = s => String(s).split(/(\\\([\s\S]*?\\\))/).map((p,i)=> i%2 ? esc(p) : esc(p).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>')).join('');
 function md(s){ return _md(s); }
 
-/* ---------------- map ---------------- */
-function renderMap(){
-  const L=158, W=860, TOP=44, RH=66;
-  const px = x => L + (x/100)*W;
-  const py = r => TOP + r*RH;
-  const boxes = {};
-  for(const [id,p] of Object.entries(POS)){
-    const label = SHORT[id] || BY[id].n;
-    const w = Math.max(76, label.length*6.7 + 18);
-    boxes[id] = {x:px(p.x), y:py(p.row), w, h:26, dom:BY[id].dom, label};
-  }
-  // resolve horizontal overlaps row by row, then keep everything inside the frame
-  const GAP = 12, LEFT = 180, RIGHT = 1068;
-  const rowsOf = {};
-  for(const [id,p] of Object.entries(POS)){ (rowsOf[p.row] ||= []).push(id); }
-  for(const ids of Object.values(rowsOf)){
-    ids.sort((a,b)=>boxes[a].x - boxes[b].x);
-    /* push right from the left edge, then push back from the right edge */
-    let edgeL = LEFT; for(const id of ids){ const b=boxes[id]; b.x=Math.max(b.x, edgeL+b.w/2); edgeL=b.x+b.w/2+GAP; }
-    let edgeR = RIGHT; for(const id of [...ids].reverse()){ const b=boxes[id]; b.x=Math.min(b.x, edgeR-b.w/2); edgeR=b.x-b.w/2-GAP; }
-  }
-  const edge = (a,b) => {
-    const A=boxes[a], B=boxes[b];
-    if(B.y > A.y+8){ const y1=A.y+A.h/2, y2=B.y-B.h/2, m=(y1+y2)/2;
-      return `M${A.x} ${y1} C ${A.x} ${m}, ${B.x} ${m}, ${B.x} ${y2}`; }
-    if(B.y < A.y-8){ const y1=A.y-A.h/2, y2=B.y+B.h/2, m=(y1+y2)/2;
-      return `M${A.x} ${y1} C ${A.x} ${m}, ${B.x} ${m}, ${B.x} ${y2}`; }
-    const s = B.x>A.x?1:-1, x1=A.x+s*A.w/2, x2=B.x-s*B.w/2;
-    return `M${x1} ${A.y} C ${x1+s*34} ${A.y-30}, ${x2-s*34} ${B.y-30}, ${x2} ${B.y}`;
-  };
-  const rows = [...new Set(Object.values(POS).map(p=>p.row))].sort((a,b)=>a-b);
-  mapsvg.innerHTML =
-    rows.map(r=>`<line x1="8" y1="${py(r)+16}" x2="1072" y2="${py(r)+16}" stroke="var(--rule)" stroke-width="1" stroke-dasharray="2 5"/>
-      <text class="rowlab" x="8" y="${py(r)+4}">${esc(ROWLAB[r])}</text>`).join('')
-    + RELS.map(r=>`<path class="edge e-${r.kind}" d="${edge(r.a,r.b)}" marker-end="url(#arm)"><title>${esc(r.t)} — ${esc(KINDLAB[r.kind])}</title></path>`).join('')
-    + Object.entries(boxes).map(([id,b])=>`<g class="node ${b.dom}" data-go="${id}" tabindex="0" role="button" aria-label="${esc(BY[id].n)}">
-        <rect x="${b.x-b.w/2}" y="${b.y-b.h/2}" width="${b.w}" height="${b.h}" rx="3"/>
-        <text x="${b.x}" y="${b.y+4.5}">${esc(b.label)}</text><title>${esc(BY[id].one)}</title></g>`).join('');
-
-  maplegend.innerHTML = Object.keys(KINDLAB).map(k=>{
-    const st={limit:'solid',singular:'dashed',eft:'solid',coarse:'dotted',instantiation:'solid',
-      constitutive:'solid',contested:'dashed',analogy:'dashed',upward:'dashed'}[k];
-    const col={limit:'var(--teal)',instantiation:'var(--teal)',upward:'var(--teal)',eft:'var(--ochre)',coarse:'var(--ochre)',
-      singular:'var(--plum)',contested:'var(--plum)',constitutive:'var(--rule2)',analogy:'var(--ink3)'}[k];
-    const n = RELS.filter(r=>r.kind===k).length;
-    return `<span><i style="border-top-style:${st};border-top-color:${col}"></i>${esc(KINDLAB[k])} · ${n}</span>`;
-  }).join('');
-
-  maplist.innerHTML = `<h3 class="sec-h o">All ${RELS.length} relations</h3><div class="rels">${
-    RELS.map(r=>relCard(r,'out')).join('')}</div>`;
-  typeset(mapsvg.parentElement.parentElement);
-}
-
 /* ---------------- plumbing ---------------- */
 function typeset(el){
   prettify(el);
@@ -405,6 +353,8 @@ filters.innerHTML = [['physics','Physics'],['chemistry','Chemistry'],['biology',
 
 document.addEventListener('click', e=>{
   const go = e.target.closest('[data-go]');
+  const onmap = e.target.closest('[data-onmap]');
+  if(onmap){ showMap(); setFocus({m:'theory', id:onmap.dataset.onmap}); if(mapWide()) window.scrollTo({top:0,behavior:'instant'}); return; }
   if(go){ e.preventDefault(); showSheets(); renderSheet(go.dataset.go, go.dataset.at); return; }
   const cp = e.target.closest('[data-copy]');
   if(cp){ copyFrom(cp); return; }
@@ -414,11 +364,7 @@ document.addEventListener('click', e=>{
   if(f){ const k=f.dataset.f, on=f.getAttribute('aria-pressed')==='true';
     if(on && filter.size>1){ filter.delete(k); f.setAttribute('aria-pressed','false'); }
     else { filter.add(k); f.setAttribute('aria-pressed','true'); }
-    renderRail(); return; }
-});
-mapsvg.addEventListener('keydown', e=>{
-  if((e.key==='Enter'||e.key===' ') && e.target.closest('[data-go]')){
-    e.preventDefault(); showSheets(); renderSheet(e.target.closest('[data-go]').dataset.go); }
+    renderRail(); drawMap(); return; }
 });
 
 function view(v){ for(const k of ['map','sheets','symbols']){ document.getElementById('view-'+k).hidden = k!==v; document.getElementById('tab-'+k).setAttribute('aria-selected', String(k===v)); } }

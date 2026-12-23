@@ -30,8 +30,10 @@ No build step, no framework, no server.
 ## The relation map
 
 The map is the landing view, because the typed arrows between theories are the point and a sheet
-is what you open from one. It draws every theory as a node and every inter-theory relation as an
-edge, typed by what kind of relation it actually is:
+is what you open from one. Every theory is a tile on its level, with a count of its relations. Lines are
+drawn only for what is in focus: tap a theory for its relations, pick one kind of relation, or trace a
+shortest route between two theories. "Show all lines at once" draws all of them. Each relation is typed by
+what it actually is:
 
 - **limit** — a regular expansion in a small dimensionless parameter
 - **singular** — the limit does not exist pointwise, and the interesting physics lives where it fails
@@ -67,7 +69,8 @@ index.html        the atlas — opens on the relation map; the Sheets tab, or a 
                   the URL, opens an individual sheet
 print.html        A4 print build — open and print to PDF
 map.html          A3 wall chart of the relation map
-app.js            rendering, the relation map, and the search index
+app.js            rendering and the search index
+mapview.js        the interactive relation map
 print.js map.js   the two print builds
 data-*.js         theory objects
 ax-*.js           axioms, hypotheses and predictions for the earlier sheets
