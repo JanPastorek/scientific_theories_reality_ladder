@@ -33,7 +33,7 @@ const REL_EXTRA_M5 = [
 {a:'game',b:'econ',kind:'constitutive',param:R`\text{equilibrium}`,
  t:'Game theory → Economics: the method, not a model',
  f:'Since the 1980s microeconomics has largely been game theory: markets, auctions, contracts and industrial organisation are analysed by specifying a game and computing equilibrium. Auction theory is the field\'s best case, having designed spectrum auctions that raised predicted revenues; the folk theorem is its worst, showing that in repeated games almost any individually rational outcome is an equilibrium.',
- tex:R`\forall i:\ u_i(s_i^*,s_{-i}^*)\ge u_i(s_i,s_{-i}^*);\quad \text{folk thm: any } v\ge \underline v \text{ sustainable for } \delta\to1`,
+ tex:R`\forall i:\ u_i(s_i^*,s_{-i}^*)\ge u_i(s_i,s_{-i}^*);\quad \text{folk thm: any feasible } v> \underline v \text{ sustainable for } \delta\to1`,
  p:'A theory that can rationalise any outcome has stopped making predictions, and equilibrium refinements were an attempt to restore content that produced dozens of incompatible criteria instead. The defensible position is that game theory is a language for stating strategic hypotheses precisely, with real empirical bite in narrow, well-specified institutions like auctions — and the field\'s rhetoric consistently claims more.'},
 
 {a:'game',b:'evo',kind:'instantiation',param:R`\text{ESS, no rationality}`,

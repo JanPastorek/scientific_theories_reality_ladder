@@ -2,7 +2,7 @@ const RELATIONS2 = [
 {a:'qm',b:'info',kind:'contested',param:R`|\psi\rangle \ \text{vs}\ \{0,1\}`,
  t:'Quantum mechanics → Information theory: the limits of substrate-neutrality',
  f:'Shannon\'s framework assumes classical alphabets. Replace bits by qubits and the theory changes: unknown states cannot be copied (no-cloning), entanglement is a resource with no classical counterpart, and some problems become tractable that were not.',
- tex:R`S(\rho)=-\mathrm{Tr}\,\rho\log_2\rho;\qquad \nexists\, U:\ U|\psi\rangle|0\rangle=|\psi\rangle|\psi\rangle`,
+ tex:R`S(\rho)=-\mathrm{Tr}\,\rho\log_2\rho;\qquad \nexists\, U\ \forall\,|\psi\rangle:\ U|\psi\rangle|0\rangle=|\psi\rangle|\psi\rangle`,
  p:'The framework advertised as indifferent to its carrier turns out to depend on the carrier\'s physics. This is a direct blow to naive substrate-neutrality, and it matters upward: arguments in philosophy of mind that lean on "computation is medium-independent" inherit an assumption that the physics has already qualified once.'},
 
 {a:'info',b:'statmech',kind:'constitutive',param:R`S=k_B\ln 2\cdot H`,
@@ -103,7 +103,7 @@ const RELATIONS2 = [
 
 {a:'biochem',b:'med',kind:'contested',param:R`\text{mechanism} \nRightarrow \text{outcome}`,
  t:'Biochemistry ⇄ Clinical medicine',
- f:'Correct mechanisms have repeatedly predicted the wrong clinical result. Antiarrhythmics suppressed the arrhythmias that predict sudden death and roughly tripled mortality (CAST). Hormone replacement had strong mechanistic rationale and increased cardiovascular risk. Beta-carotene, an antioxidant, increased lung cancer in smokers.',
+ f:'Correct mechanisms have repeatedly predicted the wrong clinical result. Antiarrhythmics suppressed the arrhythmias that predict sudden death and more than doubled mortality (CAST). Hormone replacement had strong mechanistic rationale and increased cardiovascular risk. Beta-carotene, an antioxidant, increased lung cancer in smokers.',
  tex:R`\mathrm{ATE}=\mathbb{E}[Y^1-Y^0]\ \text{— estimable only by intervention}`,
  p:'The strongest argument in this atlas that a correct lower-level science does not determine the higher-level answer, and the only one with a body count. Against it, the Russo–Williamson thesis holds that establishing a causal claim in medicine needs mechanistic *and* difference-making evidence — so the lesson is not that mechanism is irrelevant but that it is insufficient, and that evidence hierarchies which omit it are also wrong.'},
 

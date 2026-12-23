@@ -51,7 +51,7 @@ sm: {
   {a:'Perturbation theory applies at collider energies.', k:'auxiliary', n:'True for electroweak processes; for QCD it requires factorisation — separating a calculable hard scattering from measured parton distribution functions. Factorisation is proved only for a limited set of processes.'}
  ],
  notation:[
-  {s:R`SU(3)_C\times SU(2)_L\times U(1)_Y`, r:'"S-U-three colour cross S-U-two left cross U-one hypercharge"', m:'The gauge group. Subscript L means it acts only on left-handed fields — this is where parity violation is encoded. Y is weak hypercharge, related to electric charge by Q = T³ + Y/2.', d:'—'},
+  {s:R`SU(3)_C\times SU(2)_L\times U(1)_Y`, r:'"S-U-three colour cross S-U-two left cross U-one hypercharge"', m:'The gauge group. Subscript L means it acts only on left-handed fields — this is where parity violation is encoded. Y is weak hypercharge, related to electric charge by Q = T³ + Y.', d:'—'},
   {s:R`\Phi`, r:'"the Higgs doublet"', m:'A complex SU(2) doublet: four real fields. Three are eaten by W⁺, W⁻, Z⁰ to become their longitudinal polarisations; one remains as the physical Higgs boson.', d:'GeV (in ħ=c=1)'},
   {s:R`v`, r:'"the vacuum expectation value"', m:'⟨Φ⟩ = v/√2 with v = 246 GeV (the value 174 GeV is v/√2 — conventions differ, check before comparing). Fixed experimentally by the muon lifetime via G_F.', d:'GeV'},
   {s:R`y_f`, r:'"Yukawa coupling"', m:'Strength of the Higgs–fermion coupling; m_f = y_f v/√2. y_top ≈ 1, y_electron ≈ 3×10⁻⁶. The spread over five orders of magnitude is the flavour puzzle.', d:'dimensionless'},

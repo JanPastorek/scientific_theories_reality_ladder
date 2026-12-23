@@ -1,5 +1,3 @@
-const G = (n) => (typeof window!=='undefined' && window[n]) || (typeof globalThis!=='undefined' && globalThis[n]) || null;
-const _arr = n => { try { return eval(n); } catch(e){ return null; } };
 function pull(names){ const out=[]; for(const n of names){ let v=null; try{ v=eval(n); }catch(e){ v=null; }
   if(v) out.push(v); } return out; }
 
@@ -19,6 +17,11 @@ THEORIES.forEach(t=>{ const a=AX[t.id]; if(!a) return;
   if(a.axioms && !t.axioms) t.axioms=a.axioms;
   if(a.hyps   && !t.hyps)   t.hyps=a.hyps;
   if(a.preds  && !t.preds)  t.preds=a.preds; });
+
+const SYMN=[1,2,3,4,5,6,7,8,9,10];
+const SYMS = Object.assign({}, ...pull(SYMN.map(n=>'SYM_'+n)));
+const CONVS = Object.assign({}, ...pull(SYMN.map(n=>'CONV_'+n)));
+const SYMRELS = Object.assign({}, ...pull(SYMN.map(n=>'SYMREL_'+n)));
 
 /* tier placement is decided here, not in the data files */
 const TIER_OVERRIDE = {
@@ -74,7 +77,7 @@ const POS = {
 };
 Object.keys(POS).forEach(id=>{ if(!BY[id]) delete POS[id]; });
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const dm  = t => `\\[${t}\\]`;
+const dm = t => `\\[${esc(t)}\\]`;
 
 let current = 'qg';
 let filter = new Set(['physics','chemistry','biology','mind','social','integrative','meta']);
@@ -98,10 +101,11 @@ function relCard(r, dir){
   return `<details class="rel"><summary>
       <span class="kind k-${r.kind}">${esc(KINDLAB[r.kind])}</span>
       <span class="ttl">${esc(r.t)}</span>
-      <span class="pm">\\(${r.param}\\)</span></summary>
+      <span class="pm">\\(${esc(r.param)}\\)</span></summary>
     <div class="body">
       <p>${md(r.f)}</p>
       <div class="eqbox">${dm(r.tex)}</div>
+      ${whereRel(r)}
       <p class="phil"><b>Philosophically</b>${md(r.p)}</p>
       <p style="font-size:13.5px;font-family:var(--f-ui)"><a href="#${other}" data-go="${other}">Open ${esc(BY[other].n)} →</a></p>
     </div></details>`;
@@ -111,11 +115,74 @@ function relCard(r, dir){
 const KIND_HYP = {core:'core', bridge:'bridge law', auxiliary:'auxiliary', heuristic:'heuristic', abandoned:'abandoned'};
 const KIND_PRED = {confirmed:'confirmed', open:'open', failed:'failed', retrodiction:'retrodiction', untestable:'untestable'};
 
+/* Split top-level \text{…} runs out of a formula so prose wraps as HTML instead of overflowing as one unbreakable math line. */
+function texMixed(src){
+  const s=String(src);
+  if(!/\\/.test(s) && /[A-Za-z]{2,}[ ,;][^=]*[a-z]{2,} [a-z]{2,}/.test(s)) return esc(s); /* a plain sentence */
+  const parts=[]; let buf='', i=0, depth=0;
+  while(i<s.length){
+    const c=s[i];
+    if(c==='\\'){
+      if(depth===0){
+        const m=/^\\(text|textit|textrm|textbf|textsf|mbox)\s*\{/.exec(s.slice(i));
+        if(m){
+          let j=i+m[0].length, d=1;
+          while(j<s.length && d){ if(s[j]==='\\'){ j+=2; continue; } if(s[j]==='{') d++; else if(s[j]==='}') d--; j++; }
+          const before=buf.replace(/\s+$/,'').slice(-1), after=(s.slice(j).replace(/^\s+/,'')[0])||'';
+          if(before!=='^' && before!=='_' && after!=='^' && after!=='_'){
+            parts.push({m:buf}); parts.push({t:s.slice(i+m[0].length,j-1), it:m[1]==='textit'}); buf=''; i=j; continue;
+          }
+          buf+=s.slice(i,j); i=j; continue;
+        }
+      }
+      buf+=s.slice(i,i+2); i+=2; continue;
+    }
+    if(c==='{') depth++; else if(c==='}') depth--;
+    buf+=c; i++;
+  }
+  parts.push({m:buf});
+
+  const strip = str => { let x=str, prev;
+    do{ prev=x; x=x.replace(/^(?:\s+|\\[ ,;:!]|\\qquad|\\quad|~)/,'').replace(/(?:\s+|\\[ ,;:!]|\\qquad|\\quad|~)$/,''); }while(x!==prev);
+    return x; };
+  /* Also break long formulas at top-level \quad / \qquad and at ";\ " or ",\ " separators, so each clause can wrap onto its own line. */
+  const splitTop = mm => { const out=[]; let b='', k=0, d=0;
+    while(k<mm.length){
+      const rest=mm.slice(k);
+      if(d===0){
+        const sep=/^([,;])?\s*\\q?quad(?![a-zA-Z])\s*/.exec(rest) || /^(;)\s*\\[ ,;:]\s*/.exec(rest) || /^(,)\s*\\ \s*/.exec(rest);
+        if(sep){ out.push(b+(sep[1]||'')); b=''; k+=sep[0].length; continue; }
+      }
+      const c=mm[k];
+      if(c==='\\'){
+        const w=/^\\([a-zA-Z]+)/.exec(rest);
+        if(w){ if(w[1]==='left'||w[1]==='begin') d++; else if(w[1]==='right'||w[1]==='end') d--; b+=w[0]; k+=w[0].length; continue; }
+        b+=rest.slice(0,2); k+=2; continue;
+      }
+      if(c==='{') d++; else if(c==='}') d--;
+      b+=c; k++;
+    }
+    out.push(b);
+    return out.map(strip).filter(x=>x.length); };
+  const mathOut = mm => { const ps=splitTop(mm); return ps.length>1 ? ps.map(x=>'\\('+esc(x)+'\\)').join(' ') : '\\('+esc(mm)+'\\)'; };
+  if(!parts.some(p=>p.t!==undefined)) return mathOut(s);
+  return parts.map(p=>{
+    if(p.t!==undefined){
+      const t=esc(p.t.replace(/\\text(?:it|rm|bf)\{([^{}]*)\}/g,'$1').replace(/\\([&%#_$ {}])/g,'$1').replace(/\\,/g,' '));
+      return p.it?`<em>${t}</em>`:t;
+    }
+    const m=strip(p.m);
+    if(!m) return p.m.length?' ':'';
+    if(/^[\s,;:.()\-–]+$/.test(m)) return esc(m)+(m!==p.m.replace(/^\s+/,'')?' ':'');
+    return ' '+mathOut(m)+' ';
+  }).join('').replace(/ {2,}/g,' ').trim();
+}
+
 function axiomBlock(t){
   if(!t.axioms || !t.axioms.length) return '';
   return `<section id="sec-ax"><h3 class="sec-h t">Axioms &amp; postulates</h3><div class="axm">${
-    t.axioms.map(a=>`<div><div class="an">${esc(a.n)}</div>
-      <div class="as">\\(${a.s}\\)</div><p class="at">${md(a.t)}</p></div>`).join('')}</div></section>`;
+    t.axioms.map((a,i)=>`<div><div class="an">${esc(a.n)}</div>
+      <div class="as">${texMixed(a.s)}</div><p class="at">${md(a.t)}</p>${whereFor(t,'ax'+(i+1),a.s)}</div>`).join('')}</div></section>`;
 }
 function hypBlock(t){
   if(!t.hyps || !t.hyps.length) return '';
@@ -126,10 +193,10 @@ function hypBlock(t){
 function predBlock(t){
   if(!t.preds || !t.preds.length) return '';
   return `<section id="sec-pred"><h3 class="sec-h o">Predictions &amp; their tests</h3><div class="prd">${
-    t.preds.map(x=>`<div><span class="kind k-${x.st}">${esc(KIND_PRED[x.st]||x.st)}</span>
+    t.preds.map((x,i)=>`<div><span class="kind k-${x.st}">${esc(KIND_PRED[x.st]||x.st)}</span>
       <div class="p">${md(x.p)}</div>
-      <div class="num">${x.num && x.num!=='—' ? '\\('+x.num+'\\)' : '<span style="color:var(--ink3)">not quantitative</span>'}</div>
-      <p class="b">${md(x.b)}</p></div>`).join('')}</div></section>`;
+      <div class="num">${x.num && x.num!=='—' ? texMixed(x.num) : '<span style="color:var(--ink3)">not quantitative</span>'}</div>
+      <p class="b">${md(x.b)}</p>${x.num&&x.num!=='—'?whereFor(t,'pr'+(i+1),x.num):''}</div>`).join('')}</div></section>`;
 }
 
 function chronBlock(h){
@@ -156,7 +223,7 @@ function ledgerBlock(h){
 }
 function notationBlock(h){
   return `<section><h3 class="sec-h t">Notation</h3><div class="notn">${
-    h.notation.map(x=>`<div><div class="sym">\\(${x.s}\\)</div><div class="rd">${esc(x.r)}</div>
+    h.notation.map(x=>`<div><div class="sym">\\(${esc(x.s)}\\)</div><div class="rd">${esc(x.r)}</div>
       <p class="mn">${md(x.m)}</p><div class="dim">${esc(x.d)}</div></div>`).join('')}</div></section>`;
 }
 function workedBlock(h){
@@ -166,7 +233,7 @@ function workedBlock(h){
     <p class="ans">${md(w.a)}</p></div></section>`;
 }
 
-function renderSheet(id){
+function renderSheet(id, at){
   const t = BY[id]; if(!t) return;
   current = id;
   const inn  = RELS.filter(r=>r.b===id);
@@ -199,15 +266,18 @@ function renderSheet(id){
     <div><h4>Where it breaks</h4><p>${md(t.valid.breaks)}</p></div>
   </div>
 
+  ${convBlock(t)}
+
   ${axiomBlock(t)}
 
   <section>
     <h3 class="sec-h t">Core equations</h3>
-    ${t.eqs.map(e=>`<div class="eq"><div class="nm">${esc(e.name)}</div>
-      <div class="eqbox">${dm(e.tex)}</div><p class="gl">${md(e.gloss)}</p></div>`).join('')}
+    ${t.eqs.map((e,i)=>eqBlock(t,e,i)).join('')}
   </section>
 
-  ${h?notationBlock(h):''}
+  ${symTable(t)}
+
+  ${h?`<details class="deep"><summary>Notes on reading the notation</summary><div class="deep-body">${notationBlock(h)}</div></details>`:''}
 
   ${fig?`<section><h3 class="sec-h t">Figure</h3><figure>${fig}
     <figcaption>${FIGCAP[t.fig] ? esc(FIGCAP[t.fig]) : esc(t.n)+" — schematic"}</figcaption></figure></section>`:''}
@@ -257,14 +327,15 @@ function renderSheet(id){
 
   renderRail();
   typeset(sheet);
+  const tgt = at && document.getElementById(id+'-'+at);
   window.scrollTo({top:0,behavior:'instant'});
-  try{ history.replaceState(null,'','#'+id); }catch(e){}
+  if(tgt) goTo(tgt);
+  try{ history.replaceState(null,'','#'+id+(tgt?'-'+at:'')); }catch(e){}
 }
 
 /* very small markdown: *emphasis* and **strong** */
-function md(s){
-  return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
-}
+const _md = s => String(s).split(/(\\\([\s\S]*?\\\))/).map((p,i)=> i%2 ? esc(p) : esc(p).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>')).join('');
+function md(s){ return _md(s); }
 
 /* ---------------- map ---------------- */
 function renderMap(){
@@ -283,19 +354,9 @@ function renderMap(){
   for(const [id,p] of Object.entries(POS)){ (rowsOf[p.row] ||= []).push(id); }
   for(const ids of Object.values(rowsOf)){
     ids.sort((a,b)=>boxes[a].x - boxes[b].x);
-    for(let i=1;i<ids.length;i++){
-      const prev=boxes[ids[i-1]], cur=boxes[ids[i]];
-      const need = prev.x + prev.w/2 + GAP + cur.w/2;
-      if(cur.x < need) cur.x = need;
-    }
-    const last = boxes[ids[ids.length-1]];
-    let over = (last.x + last.w/2) - RIGHT;
-    if(over > 0){ for(let i=ids.length-1;i>=0;i--){
-      const b=boxes[ids[i]]; b.x -= over;
-      const min = (i===0) ? LEFT + b.w/2 : boxes[ids[i-1]].x + boxes[ids[i-1]].w/2 + GAP + b.w/2;
-      if(b.x < min){ over = min - b.x; b.x = min; } else over = 0;
-    }}
-    ids.forEach(id=>{ const b=boxes[id]; b.x = Math.max(LEFT + b.w/2, b.x); });
+    /* push right from the left edge, then push back from the right edge */
+    let edgeL = LEFT; for(const id of ids){ const b=boxes[id]; b.x=Math.max(b.x, edgeL+b.w/2); edgeL=b.x+b.w/2+GAP; }
+    let edgeR = RIGHT; for(const id of [...ids].reverse()){ const b=boxes[id]; b.x=Math.min(b.x, edgeR-b.w/2); edgeR=b.x-b.w/2-GAP; }
   }
   const edge = (a,b) => {
     const A=boxes[a], B=boxes[b];
@@ -331,6 +392,7 @@ function renderMap(){
 
 /* ---------------- plumbing ---------------- */
 function typeset(el){
+  prettify(el);
   try{
     if(!window.MathJax || typeof MathJax.typesetPromise !== 'function') return;
     const ready = (MathJax.startup && MathJax.startup.promise) || Promise.resolve();
@@ -343,7 +405,11 @@ filters.innerHTML = [['physics','Physics'],['chemistry','Chemistry'],['biology',
 
 document.addEventListener('click', e=>{
   const go = e.target.closest('[data-go]');
-  if(go){ e.preventDefault(); showSheets(); renderSheet(go.dataset.go); return; }
+  if(go){ e.preventDefault(); showSheets(); renderSheet(go.dataset.go, go.dataset.at); return; }
+  const cp = e.target.closest('[data-copy]');
+  if(cp){ copyFrom(cp); return; }
+  const at = e.target.closest('[data-at]');
+  if(at){ e.preventDefault(); const el=document.getElementById(current+'-'+at.dataset.at); if(el){ goTo(el); try{ history.replaceState(null,'','#'+current+'-'+at.dataset.at); }catch(_){} } return; }
   const f = e.target.closest('[data-f]');
   if(f){ const k=f.dataset.f, on=f.getAttribute('aria-pressed')==='true';
     if(on && filter.size>1){ filter.delete(k); f.setAttribute('aria-pressed','false'); }
@@ -355,13 +421,14 @@ mapsvg.addEventListener('keydown', e=>{
     e.preventDefault(); showSheets(); renderSheet(e.target.closest('[data-go]').dataset.go); }
 });
 
-function showSheets(){ tabSheets.setAttribute('aria-selected','true'); tabMap.setAttribute('aria-selected','false');
-  document.getElementById('view-sheets').hidden=false; document.getElementById('view-map').hidden=true; }
+function view(v){ for(const k of ['map','sheets','symbols']){ document.getElementById('view-'+k).hidden = k!==v; document.getElementById('tab-'+k).setAttribute('aria-selected', String(k===v)); } }
+function showSheets(){ view('sheets'); }
 const tabSheets=document.getElementById('tab-sheets'), tabMap=document.getElementById('tab-map');
-tabSheets.onclick = showSheets;
-function showMap(){ tabMap.setAttribute('aria-selected','true'); tabSheets.setAttribute('aria-selected','false');
-  document.getElementById('view-sheets').hidden=true; document.getElementById('view-map').hidden=false; }
-tabMap.onclick = ()=>{ showMap(); window.scrollTo({top:0,behavior:'instant'}); };
+tabSheets.onclick = ()=>{ showSheets(); try{ history.replaceState(null,'','#'+current); }catch(e){} };
+function showMap(){ view('map'); }
+tabMap.onclick = ()=>{ showMap(); window.scrollTo({top:0,behavior:'instant'}); try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} };
+document.getElementById('tab-symbols').onclick = ()=>{ showSymbols(); window.scrollTo({top:0,behavior:'instant'}); };
+window.addEventListener('hashchange',()=>{ const [a,b]=location.hash.slice(1).split('-'); if(BY[a]){ showSheets(); renderSheet(a,b); } else if(a==='symbols') showSymbols(); });
 
 document.getElementById('expandall').onclick = ()=>{
   const root = document.getElementById('view-map').hidden ? sheet : document.getElementById('view-map');
@@ -383,7 +450,9 @@ try{ const s=localStorage.getItem('rl-theme'); if(s) document.documentElement.se
 const start = (location.hash||'').slice(1);
 renderRail();
 renderMap();
-if(BY[start]){ renderSheet(start); showSheets(); }
+const [sid,sat]=start.split('-');
+if(BY[sid]){ showSheets(); renderSheet(sid,sat); }
+else if(start==='symbols'){ renderSheet('qg'); showSymbols(); }
 else { renderSheet('qg'); showMap(); try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
 
 /* ---------------- search ---------------- */
@@ -391,14 +460,15 @@ let IDX = null;
 function buildIndex(){
   if(IDX) return IDX;
   const rows = [];
-  const push = (id, kind, title, sub, extra) =>
-    rows.push({id, kind, title, sub, hay:((title||'')+' '+(sub||'')+' '+(extra||'')).toLowerCase()});
+  const push = (id, kind, title, sub, extra, at) =>
+    rows.push({id, at, kind, title, sub, hay:((title||'')+' '+(sub||'')+' '+(extra||'')).toLowerCase()});
 
   THEORIES.forEach(t=>{
     push(t.id,'theory',t.n,t.aka,[t.one,t.onto,t.state,t.years,TIERS[t.tier],t.status].join(' '));
     (t.concepts||[]).forEach(c=>push(t.id,'concept',c.t,t.n,c.d));
     (t.results||[]).forEach(r=>push(t.id,'result',r.n,t.n,r.s));
-    (t.eqs||[]).forEach(e=>push(t.id,'equation',e.name,t.n,e.gloss+' '+e.tex));
+    (t.eqs||[]).forEach((e,i)=>push(t.id,'equation',e.name,t.n,e.gloss+' '+e.tex,'eq'+(i+1)));
+    (SYMS[t.id]||[]).forEach((x,i)=>push(t.id,'symbol',x.n,t.n+' · '+x.k+(x.u?' · '+x.u:''),x.s+' '+x.d,'sym'+(i+1)));
     (t.axioms||[]).forEach(a=>push(t.id,'axiom',a.n,t.n,a.s+' '+a.t));
     (t.hyps||[]).forEach(x=>push(t.id,'hypothesis',x.h,t.n+' · '+(KIND_HYP[x.k]||x.k),x.b));
     (t.preds||[]).forEach(x=>push(t.id,'prediction',x.p,t.n+' · '+(KIND_PRED[x.st]||x.st),x.b+' '+x.num));
@@ -418,7 +488,7 @@ function buildIndex(){
   IDX = rows;
   return IDX;
 }
-const KINDW = {theory:0, relation:1, concept:2, experiment:2, axiom:2, hypothesis:2, prediction:2,
+const KINDW = {theory:0, symbol:2, relation:1, concept:2, experiment:2, axiom:2, hypothesis:2, prediction:2,
   equation:3, result:3, history:3, assumption:4, derivation:4, dispute:4, notation:5, 'worked example':4, reading:6};
 
 function search(q){
@@ -458,7 +528,7 @@ function renderResults(rows, q){
   let html = '', lastKind = null;
   rows.forEach((r,i)=>{
     if(r.kind !== lastKind){ html += `<div class="rgrp">${esc(r.kind)}</div>`; lastKind = r.kind; }
-    html += `<button data-i="${i}" data-go="${r.id}"><span class="rt">${hl(r.title,q)}</span>
+    html += `<button data-i="${i}" data-go="${r.id}"${r.at?` data-at="${r.at}"`:''}><span class="rt">${hl(r.title,q)}</span>
       <span class="rs">${hl(r.sub||BY[r.id].n, q)}</span></button>`;
   });
   resEl.innerHTML = html; resEl.hidden = false;
@@ -494,3 +564,31 @@ if(qEl){
   });
   resEl.addEventListener('click', ()=>{ closeResults(); qEl.blur(); });
 }
+
+/* ---------------- copying and jumping ---------------- */
+function goTo(el){ for(let p=el.parentElement;p;p=p.parentElement) if(p.tagName==='DETAILS') p.open=true;
+  el.scrollIntoView({block:'start'}); el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+  /* maths above the target is still being set, so correct the position once it is done */
+  const y=()=>el.scrollIntoView({block:'start'}); setTimeout(y,400); setTimeout(y,1200); }
+function copyFrom(b){ const txt = b.dataset.copy==='tex' ? b.dataset.tex : symTSV(BY[b.dataset.t]); const was=b.textContent;
+  const say=m=>{ b.textContent=m; setTimeout(()=>b.textContent=was,1600); };
+  try{ navigator.clipboard.writeText(txt).then(()=>say('Copied'),()=>say('Copy blocked')); }catch(e){ say('Copy blocked'); } }
+
+/* ---------------- symbol index across all sheets ---------------- */
+let SIDX=null, symShown=40;
+function symIndex(){ if(SIDX) return SIDX; const m=new Map();
+  THEORIES.forEach(t=>(SYMS[t.id]||[]).forEach((e,i)=>e.s.split(' | ').slice(0,1).forEach(k=>{ const q=SymTok.norm(k).replace(/^\\(math(bf|rm)|vec|operatorname)/,''); if(!m.has(q)) m.set(q,{tex:k,q,rows:[]}); m.get(q).rows.push({t,e,i}); })));
+  SIDX=[...m.values()].map(g=>{ g.meanings=new Set(g.rows.map(r=>r.e.n.toLowerCase())).size; g.sheets=new Set(g.rows.map(r=>r.t.id)).size; g.hay=(g.tex+' '+g.q.replace(/\\/g,'')+' '+g.rows.map(r=>r.e.n+' '+r.t.n).join(' ')).toLowerCase(); return g; });
+  SIDX.sort((a,b)=>b.meanings-a.meanings||b.sheets-a.sheets||a.q.localeCompare(b.q)); return SIDX; }
+function renderSymbols(){
+  const box=document.getElementById('symlist'), raw=document.getElementById('symq').value.trim(), q=raw.toLowerCase(), kind=document.getElementById('symkind').value;
+  const all=symIndex(); let L=all.filter(g=>(!q||g.hay.includes(q))&&(!kind||g.rows.some(r=>r.e.k===kind)));
+  if(q) L=L.map(g=>[g, g.q.replace(/\\/g,'')===raw?0 : g.q.replace(/\\/g,'').toLowerCase()===q?1 : g.q.toLowerCase().replace(/\\/g,'').startsWith(q)?2:3]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+  document.getElementById('symcount').textContent=`${L.length} of ${all.length} symbols`;
+  box.innerHTML=L.slice(0,symShown).map(g=>`<div class="sg"><div class="sgk">\\(${esc(g.tex)}\\)<small>${g.meanings} ${g.meanings===1?'meaning':'meanings'}</small></div><ul>${g.rows.filter(r=>!kind||r.e.k===kind).map(r=>`<li><a href="#${r.t.id}-sym${r.i+1}" data-go="${r.t.id}" data-at="sym${r.i+1}">${esc(r.t.n)}</a><span>${prose(r.e.n)}${r.e.u?`<i>${esc(r.e.u==='1'?'dimensionless':r.e.u)}</i>`:''}</span></li>`).join('')}</ul></div>`).join('')||'<p class="symlead">No symbol matches. Try the TeX name, such as lambda, or a quantity, such as entropy.</p>';
+  document.getElementById('symmore').hidden=L.length<=symShown;
+  typeset(box); }
+function showSymbols(){ view('symbols'); if(!document.getElementById('symlist').firstChild) renderSymbols(); try{ history.replaceState(null,'','#symbols'); }catch(e){} }
+document.getElementById('symq').addEventListener('input',()=>{ symShown=40; renderSymbols(); });
+document.getElementById('symkind').addEventListener('change',()=>{ symShown=40; renderSymbols(); });
+document.getElementById('symmore').addEventListener('click',()=>{ symShown+=60; renderSymbols(); });

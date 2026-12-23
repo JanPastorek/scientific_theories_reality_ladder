@@ -69,7 +69,7 @@ ${(()=>{let o='';for(let i=0;i<26;i++){const x=34+(i%7)*16,y=52+Math.floor(i/7)*
 <text class="tk mut" x="274" y="28" text-anchor="end">C</text>
 <path class="acst2 nofill" d="M282 104 C 310 96, 330 80, 344 34"/>
 <path class="acst2 nofill" d="M404 104 C 378 96, 358 80, 346 34"/>
-<text class="tk mut" x="278" y="146">ν = 0.6709 ± 0.0001 measured; 0.6717 ± 0.0004 from theory.</text>
+<text class="tk mut" x="278" y="146">ν = 0.6709 ± 0.0001 measured; 0.6717 ± 0.0001 from theory.</text>
 </svg>`,
 
 milgram: () => `<svg viewBox="0 0 420 152" class="dia" role="img" aria-label="Milgram's small-world letter study: folders sent to volunteers in Nebraska and Kansas to be forwarded by hand to a target in Boston, with a tracer card returned at each hop, and most chains never arriving">

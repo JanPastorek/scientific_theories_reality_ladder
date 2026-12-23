@@ -14,7 +14,7 @@ const REL_EXTRA_M4 = [
 
 {a:'cmt',b:'complexity',kind:'instantiation',param:R`\beta,\gamma,\nu\ \text{measured}`,
  t:'Condensed matter → Complexity: where the exponents were actually measured',
- f:'The critical exponents that universality predicts were measured in real materials before the renormalisation group explained them: the coexistence curve of CO₂ and of a uniaxial antiferromagnet, the superfluid transition in helium-4 measured in microgravity to avoid gravitational rounding, giving ν = 0.6709 ± 0.0001 against a theoretical 0.6717 ± 0.0004.',
+ f:'The critical exponents that universality predicts were measured in real materials before the renormalisation group explained them: the coexistence curve of CO₂ and of a uniaxial antiferromagnet, the superfluid transition in helium-4 measured in microgravity to avoid gravitational rounding, giving ν = 0.6709 ± 0.0001 against a theoretical 0.6717 ± 0.0001.',
  tex:R`C\sim|t|^{-\alpha},\ \xi\sim|t|^{-\nu},\ M\sim|t|^{\beta};\quad \alpha+2\beta+\gamma=2`,
  p:'The lambda-point experiment is the most precise confirmation of a universality prediction anywhere, and the small residual discrepancy with theory has never been fully resolved. Worth holding onto as the standard against which looser scaling claims elsewhere in complexity science should be judged: this is what a measured critical exponent looks like.'},
 
@@ -69,7 +69,7 @@ const REL_EXTRA_M4 = [
 {a:'netsci',b:'med',kind:'instantiation',param:R`R_0=\beta\langle k^2\rangle/(\gamma\langle k\rangle)`,
  t:'Network science → Epidemiology: the threshold that disappears',
  f:'Homogeneous-mixing models give an epidemic threshold below which an outbreak dies out. On a network with a heavy-tailed degree distribution the threshold scales with ⟨k⟩/⟨k²⟩, which tends to zero as the variance diverges — so in the idealised infinite scale-free network no threshold exists. Finite size restores one, and the quantity that actually matters is the measured second moment of the contact distribution.',
- tex:R`\beta_c=\frac{\langle k\rangle}{\langle k^2\rangle}\to0\ \text{as}\ \gamma\le3`,
+ tex:R`\left(\frac{\beta}{\gamma}\right)_{\!c}=\frac{\langle k\rangle}{\langle k^2\rangle}\to0\ \text{for degree exponent}\le3`,
  p:'A structural property of a population changing a clinically relevant threshold is as strong as network science\'s claims get, and its practical content depends on measuring the contact network — which proximity-sensor studies now do directly, finding heterogeneity high but not divergent. The theoretical result is exact and the vanishing threshold is an artefact of taking a limit no population occupies, which is a useful reminder about idealisation.'},
 
 {a:'netsci',b:'socio',kind:'coarse',param:R`\text{ties}\to\text{graph}`,

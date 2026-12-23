@@ -47,7 +47,7 @@ evo: {
   {a:'Molecular change is clocklike.', k:'idealisation', n:'True only if most substitutions are neutral and the mutation rate is constant. Rates vary among lineages and genes, which is why modern dating uses relaxed clocks with multiple calibrations.'}
  ],
  notation:[
-  {s:R`w,\ s`, r:'"fitness", "selection coefficient"', m:'Relative fitness w is usually scaled so the fittest genotype is 1; s = 1 − w is the disadvantage. s = 0.01 means a 1% advantage per generation, which is strong in nature and can sweep a population in a few thousand generations.', d:'dimensionless'},
+  {s:R`w,\ s`, r:'"fitness", "selection coefficient"', m:'Relative fitness w is usually scaled so the fittest genotype is 1; on this sheet s is the advantage per allele copy (fitnesses 1+2s, 1+s, 1). s = 0.01 means a 1% advantage per generation, which is strong in nature and can sweep a population in a few thousand generations.', d:'dimensionless'},
   {s:R`p,\ q,\ \Delta p`, r:'"allele frequencies", "change per generation"', m:'Δp = pqs/w̄ for weak selection. Everything in population genetics is a generalisation of this one recursion.', d:'dimensionless'},
   {s:R`N_e`, r:'"effective population size"', m:'The size of an ideal population that would drift at the same rate as the real one. Usually far smaller than the census size — for humans, ~10 000 over the long term against 8 billion today — because it is reduced by unequal sex ratios, variance in offspring number, and past bottlenecks.', d:'individuals'},
   {s:R`\mu`, r:'"mutation rate"', m:'Per base per generation: ~1.2×10⁻⁸ in humans, giving ~70 new mutations per zygote. Not the chemical potential, not the mean, not the permeability.', d:'generation⁻¹'},

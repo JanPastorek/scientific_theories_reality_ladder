@@ -45,7 +45,7 @@ const REL_EXTRA_M3 = [
 {a:'logic',b:'comp',kind:'constitutive',param:R`\text{diagonalisation}`,
  t:'Logic → Computability: the same argument twice',
  f:'Gödel\'s first incompleteness theorem and Turing\'s halting result are two applications of one construction: build a sentence or a machine that refers to itself, and derive a contradiction from the assumption that a total decision procedure exists. Turing\'s version came second and is the more transparent, which is why it is now the standard route to the incompleteness theorems rather than the reverse.',
- tex:R`\nexists\, H:\ H(M,x)=\text{halts}(M,x);\qquad \mathrm{Con}(T)\nvdash_T \mathrm{Con}(T)`,
+ tex:R`\nexists\, H:\ H(M,x)=\text{halts}(M,x);\qquad \mathrm{Con}(T)\Rightarrow T\nvdash\mathrm{Con}(T)`,
  p:'The unity is real and the popular gloss on it is not: neither theorem shows that there are truths humans can grasp and machines cannot, since the Gödel sentence for a formal system is provable in a stronger system and humans have no privileged access to the consistency of the system they are using. Lucas and Penrose both need that extra premise, and neither supplies it.'},
 
 {a:'comp',b:'info',kind:'constitutive',param:R`K(x)\ \text{vs}\ H(X)`,

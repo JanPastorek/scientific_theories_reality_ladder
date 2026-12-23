@@ -94,19 +94,9 @@ function renderMap(){
   for(const [id,p] of Object.entries(POS)){ (rowsOf[p.row] ||= []).push(id); }
   for(const ids of Object.values(rowsOf)){
     ids.sort((a,b)=>boxes[a].x - boxes[b].x);
-    for(let i=1;i<ids.length;i++){
-      const prev=boxes[ids[i-1]], cur=boxes[ids[i]];
-      const need = prev.x + prev.w/2 + GAP + cur.w/2;
-      if(cur.x < need) cur.x = need;
-    }
-    const last = boxes[ids[ids.length-1]];
-    let over = (last.x + last.w/2) - RIGHT;
-    if(over > 0){ for(let i=ids.length-1;i>=0;i--){
-      const b=boxes[ids[i]]; b.x -= over;
-      const min = (i===0) ? LEFT + b.w/2 : boxes[ids[i-1]].x + boxes[ids[i-1]].w/2 + GAP + b.w/2;
-      if(b.x < min){ over = min - b.x; b.x = min; } else over = 0;
-    }}
-    ids.forEach(id=>{ const b=boxes[id]; b.x = Math.max(LEFT + b.w/2, b.x); });
+    /* push right from the left edge, then push back from the right edge */
+    let edgeL = LEFT; for(const id of ids){ const b=boxes[id]; b.x=Math.max(b.x, edgeL+b.w/2); edgeL=b.x+b.w/2+GAP; }
+    let edgeR = RIGHT; for(const id of [...ids].reverse()){ const b=boxes[id]; b.x=Math.min(b.x, edgeR-b.w/2); edgeR=b.x-b.w/2-GAP; }
   }
   const edge = (a,b) => {
     const A=boxes[a], B=boxes[b];
@@ -142,12 +132,12 @@ function relCard(r){
   return `<details class="rel" open><summary>
       <span class="kind k-${r.kind}">${esc(KINDLAB[r.kind])}</span>
       <span class="ttl">${esc(r.t)}</span>
-      <span class="pm">\\(${r.param}\\)</span></summary>
-    <div class="body"><p>${md(r.f)}</p><div class="eqbox">\\[${r.tex}\\]</div>
+      <span class="pm">\\(${esc(r.param)}\\)</span></summary>
+    <div class="body"><p>${md(r.f)}</p><div class="eqbox">\\[${esc(r.tex)}\\]</div>
       <p class="phil"><b>Philosophically</b>${md(r.p)}</p></div></details>`;
 }
-const md = s => esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
+const md = s => String(s).split(/(\\\([\s\S]*?\\\))/).map((p,i)=> i%2 ? esc(p) : esc(p).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>')).join('');
 renderMap();
 maplist.innerHTML = `<h3 class="sec-h o">All ${RELS.length} relations, in full</h3><div class="rels">${RELS.map(relCard).join('')}</div>`;
 (function(){ const ready=(window.MathJax&&MathJax.startup&&MathJax.startup.promise)||Promise.resolve();
-  ready.then(()=>MathJax.typesetPromise([document.body])).catch(()=>{}).then(()=>{window.__mapready=true;}); })();
+  ready.then(()=>{prettify(document.body);return MathJax.typesetPromise([document.body]);}).catch(()=>{}).then(()=>{window.__mapready=true;}); })();

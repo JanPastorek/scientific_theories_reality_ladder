@@ -45,7 +45,7 @@ const RELATIONS = [
 {a:'rg',b:'qft',kind:'constitutive',param:R`\mu\,dg/d\mu=\beta(g)`,
  t:'Renormalization group ⟷ Quantum field theory',
  f:'The RG reinterprets renormalisation: a cut-off is physical, couplings depend on scale, and renormalisable theories are simply those whose non-renormalisable operators are irrelevant in the infrared.',
- tex:R`\text{relevant/marginal/irrelevant} \Leftrightarrow \lambda_{i}\gtrless 0\ \text{at the fixed point}`,
+ tex:R`\text{relevant/marginal/irrelevant} \Leftrightarrow \lambda_{i}\lessgtr 0\ \text{at the fixed point}`,
  p:'The move that turned "this theory is only valid below Λ" from an admission of failure into a structural feature. Everything downstream in this atlas inherits its respectability from here.'},
 
 {a:'rg',b:'statmech',kind:'constitutive',param:R`\xi\to\infty`,
@@ -75,7 +75,7 @@ const RELATIONS = [
 {a:'qm',b:'cm',kind:'singular',param:R`\hbar/S\to0\ \ (+\ \text{decoherence})`,
  t:'Quantum mechanics → Classical mechanics',
  f:'ħ appears in the denominator of the WKB phase, so the limit does not exist pointwise: the wavefunction oscillates unboundedly fast. What converges is the Wigner function toward a Liouville density, after smoothing — and interference must additionally be destroyed by environmental decoherence.',
- tex:R`\psi\sim e^{iS/\hbar};\qquad \Lambda_{\rm dec}\sim\frac{mk_{B}T}{\hbar^{2}}(\Delta x)^{2};\qquad t_{E}\sim\lambda^{-1}\ln(S/\hbar)`,
+ tex:R`\psi\sim e^{iS/\hbar};\qquad \Lambda_{\rm dec}\sim\gamma\,\frac{mk_{B}T}{\hbar^{2}}(\Delta x)^{2};\qquad t_{E}\sim\lambda^{-1}\ln(S/\hbar)`,
  p:'The load-bearing case against smooth-limit accounts of reduction. Berry: the interesting physics lives in the boundary layer where the limit fails (caustics, rainbows, chaos). Decoherence explains the *absence of interference*, not the *presence of a single outcome* — so which interpretation you hold changes what you think has been reduced.'},
 
 {a:'sr',b:'cm',kind:'limit',param:R`v/c\to0`,
@@ -93,7 +93,7 @@ const RELATIONS = [
 {a:'em',b:'cm',kind:'singular',param:R`\lambda\to0`,
  t:'Wave optics → Geometric optics (Hamilton\'s optical–mechanical analogy)',
  f:'Write E = A e^{ik₀S}; as λ → 0 the eikonal equation |∇S|² = n² emerges and rays are its characteristics. The limit fails at caustics and foci, where ray theory predicts infinite intensity.',
- tex:R`|\nabla S|^{2}=n^{2};\qquad \text{caustic}:\ I_{\rm ray}\to\infty,\ I_{\rm wave}\sim\lambda^{-1/6}`,
+ tex:R`|\nabla S|^{2}=n^{2};\qquad \text{caustic}:\ I_{\rm ray}\to\infty,\ I_{\rm wave}\sim\lambda^{-1/3}`,
  p:'Structurally identical to ħ → 0, and historically the model for it (Hamilton saw the analogy in 1834; Schrödinger used it in reverse). Batterman\'s central example: the rainbow\'s supernumerary bows are explained by the asymptotics, not by either theory alone.'},
 
 {a:'qm',b:'qchem',kind:'eft',param:R`\kappa=(m_{e}/M)^{1/4}\approx0.1`,
@@ -135,7 +135,7 @@ const RELATIONS = [
 {a:'nuc',b:'qchem',kind:'eft',param:R`r_{\rm nuc}/a_{0}\sim10^{-5}`,
  t:'Nuclear/atomic physics → Chemistry',
  f:'The nucleus enters chemistry only as a point charge with a mass, a spin and small finite-size corrections. Core electrons are inert; only valence electrons participate.',
- tex:R`\delta E_{\rm finite\ size}\sim\frac{2}{5}\frac{Ze^{2}r_{N}^{2}}{a_{0}^{3}}|\psi(0)|^{2}\ \ (\text{ppm level})`,
+ tex:R`\delta E_{\rm finite\ size}\sim\frac{2\pi}{5}\frac{Ze^{2}}{4\pi\varepsilon_{0}}\,r_{N}^{2}\,|\psi(0)|^{2}\ \ (\sim10^{-10}\ \text{of the binding energy in hydrogen})`,
  p:'Decoupling (Appelquist–Carazzone) in its most familiar form: five decades of energy separate nuclear from chemical physics, which is why chemistry was a complete science before the nucleus was discovered. The autonomy of the higher level here is not a philosophical thesis but a calculable suppression factor.'},
 
 {a:'qchem',b:'bond',kind:'contested',param:R`\text{LCAO / H\"uckel}`,

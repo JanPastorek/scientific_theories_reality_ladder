@@ -211,7 +211,7 @@ game: {
    d:'probabilities; dimensionless'},
   {s:R`u_i(\sigma_i^{*},\sigma_{-i}^{*})\ \ge\ u_i(\sigma_i,\sigma_{-i}^{*})`, r:'"u-i of sigma-star is at least u-i of any deviation"',
    m:'The equilibrium condition: no unilateral profitable deviation, holding others fixed. u_i is a von Neumann–Morgenstern utility index, unique up to positive affine transformation, so its numerical values are meaningless except through comparisons of expectations — and in particular they are not money, are not comparable across players, and cannot be summed. Every experiment that pays in cash relies on a bridge assumption here.',
-   d:'utils; ordinal up to affine transformation'},
+   d:'utils; cardinal (interval scale), unique up to positive affine transformation'},
   {s:R`\succeq,\ \succ,\ \sim`, r:'"weakly preferred to", "strictly preferred to", "indifferent between"',
    m:'The primitive of decision theory: a binary relation over lotteries in Δ(X), from which a utility function is constructed, not the other way round. Completeness and transitivity give an ordinal representation; independence and continuity are what buy the expected-utility form. The two extra axioms are where all the empirical trouble lives, and Allais targets independence specifically.',
    d:'a relation; dimensionless'},
@@ -237,7 +237,7 @@ game: {
    m:'In a linear public-goods game with multiplier m and group size n, the return to the contributor per token contributed. Free-riding is dominant when MPCR < 1 and contribution is efficient when m > 1, so the interesting designs sit in 1/n < MPCR < 1. Quoting a public-goods result without its MPCR and group size is uninformative, because contributions rise with both.',
    d:'dimensionless'},
   {s:R`\varepsilon`, r:'"epsilon", the smallest positive offer',
-   m:'The subgame-perfect ultimatum prediction: offer ε, have it accepted, because any positive amount beats nothing. In a real experiment the currency is discrete, so ε is one pfennig or one cent and the prediction is sharp rather than a limit. The gap between ε and the observed 40% is the largest quantitative failure of a point prediction anywhere in the social sciences.',
+   m:'The subgame-perfect ultimatum prediction: offer ε, have it accepted, because any positive amount beats nothing. In a real experiment the currency is discrete, so ε is one pfennig or one cent and the prediction is sharp rather than a limit. The gap between ε and the observed mean offer of about 40% is the largest quantitative failure of a point prediction anywhere in the social sciences.',
    d:'currency units'}
  ],
 

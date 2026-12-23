@@ -26,7 +26,7 @@ const REL_EXTRA_B2 = [
 
 {a:'biophys',b:'molbio',kind:'constitutive',param:R`\text{specificity from }\Delta\Delta G`,
  t:'Biophysics → Molecular biology: where the fidelity comes from',
- f:'Base pairing gives a discrimination free energy of only a few k_BT, which predicts an error rate near 10⁻² — a hundred times worse than the observed 10⁻⁴ of transcription and far worse than replication\'s 10⁻⁹. The gap is closed by kinetic proofreading: an irreversible, ATP-consuming delay step that lets the wrong substrate fall off twice, squaring the discrimination at a measurable energetic cost.',
+ f:'Base pairing gives a discrimination free energy of only a few k_BT, which predicts an error rate near 10⁻² — a hundred times worse than the observed 10⁻⁴ of translation and far worse than replication\'s 10⁻⁹. The gap is closed by kinetic proofreading: an irreversible, ATP-consuming delay step that lets the wrong substrate fall off twice, squaring the discrimination at a measurable energetic cost.',
  tex:R`f_{\rm eq}=e^{-\Delta\Delta G/k_BT},\qquad f_{\rm KPR}\simeq f_{\rm eq}^{\,n+1}\ \text{at a cost of}\ n\ \text{hydrolyses}`,
  p:'Hopfield and Ninio derived a biological mechanism from a thermodynamic impossibility argument — equilibrium binding *cannot* deliver the observed accuracy — and the mechanism was then found. That is the explanatory pattern philosophers of biology usually deny is available outside physics: a constraint-based derivation that predicts the existence of a mechanism before it is observed.'},
 
@@ -60,7 +60,7 @@ const REL_EXTRA_B2 = [
  tex:R`\Delta\bar z=G\beta;\qquad \text{with } G\approx cM \text{ observed across taxa}`,
  p:'An upward constraint that changes what needs explaining. If the direction of available variation is biased, then a trait distribution can look adaptive without selection having chosen it, and the adaptationist inference weakens. This is the defensible core of the evo-devo critique, and it is considerably narrower — and better evidenced — than the claim that development replaces selection as the explanation of form.'},
 
-{a:'biophys',b:'neuro',kind:'constitutive',param:R`\gamma\approx20\ \mathrm{pS},\ N\sim10^{2}/\mu m^2`,
+{a:'biophys',b:'neuro',kind:'constitutive',param:R`\gamma\approx20\ \mathrm{pS},\ N\sim10^{2}\ \mu\mathrm{m}^{-2}`,
  t:'Biophysics → Neurophysiology: the conductances in Hodgkin–Huxley are populations of channels',
  f:'Hodgkin and Huxley fitted smooth macroscopic conductances with no molecular commitment. Single-channel recording later showed those conductances are sums over stochastic two-state pores, with the smooth curve recovered as the ensemble mean. Where channel numbers are small, the noise is not negligible and can by itself trigger spikes.',
  tex:R`g_{\rm Na}(t)=N\gamma\,p_{\rm open}(V,t);\qquad \sigma^2=N\gamma^2p(1-p)`,

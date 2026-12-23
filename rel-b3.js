@@ -3,13 +3,13 @@ const REL_EXTRA_B3 = [
 {a:'molbio',b:'immuno',kind:'constitutive',param:R`V\!\times\!D\!\times\!J\times\text{junctional}`,
  t:'Molecular biology → Immunology: where the repertoire comes from',
  f:'Tonegawa showed that antibody genes are assembled by somatic recombination: the germline carries segment libraries, and RAG1/RAG2 cut and rejoin them, with imprecise junctions adding further diversity. The combinatorics gives roughly 10⁶ combinations from the segments and more than 10¹¹ once junctional variation is counted — from a genome with fewer than 2×10⁴ genes.',
- tex:R`\underbrace{40\!\times\!25\!\times\!6}_{\text{heavy}}\times\underbrace{40\!\times\!5}_{\text{light}}\approx10^6;\quad \times\ \text{junctional}\ \Rightarrow\ >10^{11}`,
+ tex:R`\underbrace{40\!\times\!23\!\times\!6}_{\text{heavy}}\times\underbrace{40\!\times\!5}_{\text{light}}\approx10^6;\quad \times\ \text{junctional}\ \Rightarrow\ >10^{11}`,
  p:'The mechanism is molecular and fully reductive; the immunological claim is not. What immunology asserts is that the repertoire is *generated before antigen is seen* — a claim about the temporal order of variation and selection, not about chemistry. The genome could produce the same diversity under an instructionist regime and the theory would be false. This is where the reduction stops.'},
 
 {a:'evo',b:'immuno',kind:'analogy',param:R`\text{variation}+\text{selection}+\text{heredity}`,
  t:'Evolution → Clonal selection: Darwinism inside one organism',
  f:'Clonal selection has all three Darwinian ingredients at the cellular level: variation generated blind to antigen, differential proliferation of cells whose receptors bind, and heredity through the cell lineage. Affinity maturation adds a second, faster round — somatic hypermutation at about 10⁻³ per base per division, a million times the background rate, followed by selection in germinal centres.',
- tex:R`\frac{dn_i}{dt}=n_i\big(\beta\,a_i(A)-\delta\big),\qquad \mu_{\rm SHM}\sim10^{-3}\ \mathrm{bp^{-1}div^{-1}}`,
+ tex:R`\frac{dn_i}{dt}=n_i\big(\beta\,a_i(A)-\delta\big),\qquad \mu_{\rm SHM}\sim10^{-3}\ \text{per bp per division}`,
  p:'A genuine formal analogy that must not be mistaken for an instance. The substrate is somatic: nothing is transmitted to offspring, the process restarts each generation, and there is no population of organisms competing. It is the best-evidenced case of selection operating at a non-organismal level, and therefore the strongest support for the abstract Darwinian schema — and equally a warning that the schema, being substrate-neutral, explains less than it appears to.'},
 
 {a:'immuno',b:'med',kind:'instantiation',param:R`\text{repertoire}\to\text{vaccine design}`,
@@ -26,7 +26,7 @@ const REL_EXTRA_B3 = [
 
 {a:'hydro',b:'physio',kind:'limit',param:R`\mathrm{Re}\sim10^3,\ \alpha=r\sqrt{\omega\rho/\mu}`,
  t:'Fluid mechanics → Circulation: Poiseuille and its failures',
- f:'Poiseuille flow gives resistance proportional to r⁻⁴, which is why arteriolar tone is the dominant control of blood pressure and why a 19% narrowing halves the flow. It also fails in named ways: the flow is pulsatile (Womersley number about 15 in the aorta, so the profile is blunt rather than parabolic), blood is shear-thinning, and in vessels below about 300 μm the apparent viscosity drops as red cells migrate axially.',
+ f:'Poiseuille flow gives resistance proportional to r⁻⁴, which is why arteriolar tone is the dominant control of blood pressure and why a 16% narrowing halves the flow. It also fails in named ways: the flow is pulsatile (Womersley number about 15 in the aorta, so the profile is blunt rather than parabolic), blood is shear-thinning, and in vessels below about 300 μm the apparent viscosity drops as red cells migrate axially.',
  tex:R`R=\frac{8\mu L}{\pi r^4};\qquad \alpha_{\rm aorta}\approx15\ \Rightarrow\ \text{inertia dominates the profile}`,
  p:'A limit relation whose value lies in the catalogue of its failures. Each failure has a name and a measured correction, and the corrections do not sum to a derivation of circulatory physiology from fluid mechanics — they map the boundary of applicability. This is what the relation between physics and physiology typically looks like once the textbook slogan is put aside.'},
 

@@ -15,19 +15,19 @@ const REL_EXTRA_P4 = [
 {a:'cosmo',b:'nuc',kind:'instantiation',param:R`\eta=n_b/n_\gamma\simeq6.1\times10^{-10}`,
  t:'Cosmology → Nuclear physics: the first three minutes as a reactor',
  f:'Between roughly 1 s and 20 min after the hot dense phase, the expansion rate set by the Friedmann equation competes with nuclear reaction rates measured in terrestrial laboratories. Light-element abundances follow from a single free parameter, the baryon-to-photon ratio. Nothing about the nuclear physics is modified: laboratory cross sections are used unchanged.',
- tex:R`Y_p\simeq\frac{2(n/p)}{1+(n/p)},\qquad (n/p)\big|_{\rm freeze}\simeq e^{-\Delta m c^2/k_BT_f}\simeq1/6`,
+ tex:R`Y_p\simeq\frac{2(n/p)}{1+(n/p)},\qquad (n/p)\big|_{\rm freeze}\simeq e^{-\Delta m c^2/k_BT_f}\simeq1/6\ \xrightarrow{\ n\text{ decay}\ }\ 1/7`,
  p:'A rare clean case of a prediction running downward across scales: the cosmological model fixes a boundary condition and the nuclear physics does the rest, with no new parameters and no adjustable couplings. Deuterium is now measured in quasar absorption systems to about 1%, and agrees with the baryon density read off the CMB acoustic peaks — two completely independent routes to the same number. Lithium-7 does not agree, by a factor of about three, and that discrepancy has resisted twenty years of attention.'},
 
 {a:'nuc',b:'astro',kind:'constitutive',param:R`\langle\sigma v\rangle(T)`,
  t:'Nuclear physics → Stellar structure: measured cross sections as an input function',
  f:'Stellar models take reaction rates from the laboratory and use them as source terms in the energy equation. The measurements have to be made at laboratory energies far above the stellar Gamow window and then extrapolated downward across several orders of magnitude in cross section, because the Coulomb barrier makes direct measurement at stellar energies impossible above ground.',
- tex:R`\epsilon_{\rm nuc}=\sum_i Q_i\,n_1n_2\langle\sigma v\rangle_i,\qquad \langle\sigma v\rangle\propto S(E)e^{-\sqrt{E_G/E}}`,
+ tex:R`\varepsilon_{\rm nuc}=\frac{1}{\rho}\sum_i Q_i\,\frac{n_1n_2}{1+\delta_{12}}\langle\sigma v\rangle_i,\qquad \langle\sigma v\rangle\propto T^{-3/2}\!\int_0^\infty\! S(E)\,e^{-E/k_BT-\sqrt{E_G/E}}\,dE`,
  p:'Not a derivation but a supply relation, and one where the crucial step — the extrapolation of the astrophysical S-factor to energies that cannot be reached — is theory-laden in exactly the way philosophers of measurement describe. The ¹²C(α,γ)¹⁶O rate, which fixes the carbon-to-oxygen ratio of the universe, is still uncertain at the 15–20% level after sixty years of effort, and that uncertainty propagates into every claim about massive-star evolution.'},
 
 {a:'qm',b:'astro',kind:'limit',param:R`T\ll T_F`,
  t:'Quantum mechanics → Stellar structure: degeneracy pressure and a mass limit',
  f:'Pauli exclusion supplies a pressure that does not vanish at zero temperature. Treating the electrons as an ideal degenerate gas and balancing that pressure against self-gravity gives a maximum mass for a cold body, with no free parameters beyond the composition — a limit computed from ħ, c, G and the proton mass alone.',
- tex:R`M_{\rm Ch}\simeq\frac{\sqrt{3\pi}}{2}\left(\frac{\hbar c}{G}\right)^{3/2}\frac{1}{(\mu_e m_H)^2}\simeq1.44\,M_\odot\ (\mu_e=2)`,
+ tex:R`M_{\rm Ch}\simeq\frac{\sqrt{3\pi}}{2}\,(2.018)\left(\frac{\hbar c}{G}\right)^{3/2}\frac{1}{(\mu_e m_H)^2}\simeq1.43\,M_\odot\ (\mu_e=2)`,
  p:'One of the cleanest downward derivations in the atlas: microphysics fixes a macroscopic bound, the bound was derived before it was needed, and the observed mass distribution of white dwarfs cuts off where it should. It is also a reminder that derivations meet resistance for non-evidential reasons — Eddington attacked the result publicly for years, and Chandrasekhar left the field. Whatever one thinks of Kuhn, the episode is not explained by evidence alone.'},
 
 {a:'astro',b:'cosmo',kind:'upward',param:R`M_B\text{-}s\text{-}c\ \text{calibration}`,

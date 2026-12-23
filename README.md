@@ -11,7 +11,9 @@ No build step, no framework, no server.
 | Ontology & state space | what the theory says there is, and what represents a state |
 | **Axioms & postulates** | the foundational commitments, numbered; for unaxiomatised fields, an explicit reconstruction labelled as such |
 | Core equations | with a gloss on what each one says and the common misreading |
-| Notation | every symbol, how to read it aloud, what it denotes, its dimensions |
+| **Conventions** | units, signs, signature, normalisation: whatever differs between textbooks |
+| **Symbols and parameters** | every symbol in the sheet's formulas: definition, kind, unit, sourced value where one is accepted, and which formulas use it. The same entries appear as a "where" list under each formula |
+| Notation notes | how to read the main symbols aloud and what distinctions they mark |
 | Figure | a schematic of the mechanism or structure |
 | Key concepts | definitions, plus what textbooks get wrong about them |
 | **Hypotheses** | the empirical claims, each tagged `core` · `bridge` · `auxiliary` · `heuristic` · `abandoned` |
@@ -44,6 +46,14 @@ edge, typed by what kind of relation it actually is:
 The point of the typing is that these are not the same animal, and calling them all "reduction"
 hides most of what is interesting.
 
+## Symbol index, citing and copying
+
+The Symbols tab lists every symbol across all sheets with its competing meanings. Each equation and table entry has
+its own address (`#gr-eq3`, `#gr-sym5`), each equation has a Copy TeX button, and each symbol table can be copied as TSV.
+
+After changing a formula or a table, run `node tools/check-symbols.js`. It fails if any formula or relation uses a
+symbol that is not defined. It cannot tell whether a definition is right.
+
 ## Search
 
 Press `/` anywhere, or use the box in the header. The index covers theory names, concepts,
@@ -65,6 +75,10 @@ hist-*.js         discovery histories, experiments, assumption ledgers, notation
 rel-*.js          typed inter-theory relations
 figures.js        concept diagrams          fig-*.js   more of them
 apparatus.js      instrument drawings       app-*.js   more of them
+sym-*.js          symbol tables, conventions, and symbols local to a relation
+symtok.js         finds the symbols in a formula and matches them to a table
+symview.js        renders symbol tables and "where" lists
+tools/            check-symbols.js
 lib/tex-svg.js    MathJax 3, bundled so the page needs no CDN
 spec/             the schema every contributor file follows
 ```
