@@ -50,6 +50,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mast h1{font-size:clamp(28px,4.4vw,40px);letter-spacing:-.015em;line-height:1.05}
 .mast > div:first-child{flex:1 1 560px;min-width:0}
 .mast p{margin:7px 0 0;color:var(--ink2);font-size:15px;max-width:74ch}
+.about summary{font:14px var(--f-ui);color:var(--teal);cursor:pointer;padding:6px 0}
 .sub{font-family:var(--f-ui);text-transform:uppercase;letter-spacing:.11em;font-size:11px;color:var(--ink3);margin:0 0 5px}
 .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tabs{display:flex;border:1px solid var(--rule2);border-radius:999px;overflow:hidden}
@@ -319,22 +320,61 @@ sub,sup{font-size:.72em;line-height:0}
 
 /* map */
 .mapwrap{padding-block:26px 70px}
-.maplegend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px;font-family:var(--f-ui);font-size:12.5px;color:var(--ink2)}
-.maplegend i{display:inline-block;width:26px;height:0;border-top-width:2px;margin-right:7px;vertical-align:middle}
-.mapscroll{overflow-x:auto;border:1px solid var(--rule);background:var(--surface)}
-#mapsvg{display:block;min-width:1010px;width:100%;height:auto}
-#mapsvg .node rect{fill:var(--surface);stroke:var(--rule2);stroke-width:1}
-#mapsvg .node.physics rect{stroke:var(--teal)} #mapsvg .node.chemistry rect{stroke:var(--ochre)}
-#mapsvg .node.biology rect{stroke:var(--plum)} #mapsvg .node.meta rect{stroke:var(--ink3);stroke-dasharray:3 2}
-#mapsvg .node.mind rect{stroke:var(--indigo)} #mapsvg .node.social rect{stroke:var(--sienna)} #mapsvg .node.integrative rect{stroke:var(--moss)}
-#mapsvg .node text{font-family:var(--f-ui);font-size:12.5px;fill:var(--ink);text-anchor:middle}
-#mapsvg .node:hover rect{fill:var(--surf2)} #mapsvg .node{cursor:pointer}
-#mapsvg .rowlab{font-family:var(--f-ui);font-size:10.5px;fill:var(--ink3);letter-spacing:.1em;text-transform:uppercase}
-#mapsvg .edge{fill:none;stroke-width:1.2}
-.e-limit,.e-instantiation{stroke:var(--teal)} .e-instantiation{stroke-width:.8}
+.mapctl{display:grid;gap:14px;margin-bottom:16px;font-family:var(--f-ui)}
+.find{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;color:var(--ink2)}
+.find input,.route select{font:16px var(--f-ui);padding:9px 11px;border:1px solid var(--rule2);border-radius:3px;background:var(--surface);color:var(--ink);min-width:0;width:min(300px,100%)}
+.kinds{display:flex;flex-wrap:wrap;gap:7px}
+.mapwrap .chip{font-size:14px;min-height:38px;background:var(--surface);color:var(--ink);white-space:nowrap}
+.mapwrap .chip small{margin-left:7px;font-size:13px;color:var(--ink2)}
+.kinds .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)} .kinds .chip[aria-pressed="true"] small{color:inherit}
+.kinds .chip[aria-pressed="true"] .kl{stroke:currentColor}
+.kl{width:26px;height:6px;margin-right:8px;vertical-align:middle;stroke-width:2.4} .kl path{fill:none}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:24px;align-items:start}
+.mapgrid>*{min-width:0}
+.mapbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;min-height:40px;margin-bottom:8px;font:14px var(--f-ui);color:var(--ink2)}
+.mapbar label{display:flex;align-items:center;gap:8px;min-height:38px;cursor:pointer} .mapbar input{width:18px;height:18px;accent-color:var(--teal);margin:0}
+.mapbar .chip{margin-left:auto}
+.mapstage{position:relative;border:1px solid var(--rule);background:var(--surface);scroll-margin-top:8px}
+#mapsvg{position:absolute;inset:0;width:100%;height:100%}
+.band{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center;padding:17px 14px;border-top:1px solid var(--rule)} .band:first-child{border-top:0}
+.band h3{font:400 13px/1.25 var(--f-ui);color:var(--ink2)}
+.tiles{display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:18px 10px}
+.tile{position:relative;display:flex;align-items:center;gap:7px;min-height:38px;padding:5px 11px;border:1px solid var(--rule2);border-radius:5px;background:var(--surface);font:15px/1.2 var(--f-ui);color:var(--ink);text-align:left}
+.tile .dot{width:9px;height:9px;top:0} .tile small{font-size:13px;color:var(--ink2)}
+.tile:hover{border-color:var(--ink);background:var(--surf2)}
+.focused .tile:not(.dim){border-color:var(--ink2)}
+.tile.on{background:var(--ink);border-color:var(--ink);color:var(--paper)} .tile.on small{color:inherit}
+.tile.on .dot{background:currentColor}
+.tile.dim,.tile.miss{color:var(--ink3);border-color:var(--rule)} .tile.dim .dot,.tile.miss .dot{opacity:.35} .tile.dim small{visibility:hidden}
+.tile.found{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
+#mappanel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;border:1px solid var(--rule);background:var(--surface);padding:16px}
+#mappanel header{display:flex;gap:12px;align-items:start;justify-content:space-between} #mappanel header .ico{flex:none;width:40px;height:40px}
+#mappanel h2{font-size:22px;line-height:1.15} #mappanel header p,#mappanel .hint{margin:4px 0 0;font:15px/1.4 var(--f-ui);color:var(--ink2)}
+.acts,.tries{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} .mapwrap .chip.go{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.acts .more{display:none}
+#mappanel .one{font-size:15.5px;line-height:1.5;margin:14px 0}
+.route{display:grid;gap:5px;font:14px var(--f-ui);color:var(--ink2)} .route select{width:100%}
+#mappanel .sec-h{margin:20px 0 9px;font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink2)}
+#mappanel .rel summary{grid-template-columns:minmax(0,1fr)!important;justify-items:start;gap:6px} #mappanel .rel .pm{display:none} #mappanel .rels,#mappanel details.rel{grid-template-columns:minmax(0,1fr);min-width:0} #mappanel .rels>*{min-width:0}
+#mappanel .rel .kind{font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.onmap{margin-left:0}
+@media (max-width:900px){
+  .kinds{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:2px 20px 6px} .kinds .chip{flex:none}
+  .mapgrid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .band{grid-template-columns:minmax(0,1fr);gap:9px;padding:9px 10px 15px} .tiles{justify-content:space-evenly;gap:16px 8px}
+  .band h3{background:var(--surface);justify-self:start;position:relative;padding-right:6px}
+  .tile{min-height:42px;padding:5px 9px;gap:6px}
+  #mappanel{position:static;max-height:none;order:-1}
+  .focused #mappanel{position:fixed;inset:auto 0 0 0;z-index:40;max-height:78vh;max-height:78dvh;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px));border-width:1px 0 0;box-shadow:0 -8px 30px -8px rgba(0,0,0,.35)}
+  .focused .acts .more{display:block} .focused #mappanel:not(.up) .pbody{display:none}
+  .mapwrap.focused{padding-bottom:230px}
+}
+#mapsvg .edge{fill:none;stroke-width:1.8} #mapsvg .grab{fill:none;stroke:transparent;stroke-width:18;cursor:pointer}
+#mapsvg.hot .edge{opacity:.18} #mapsvg .ln.hot .edge{opacity:1;stroke-width:3}
+.e-limit,.e-instantiation{stroke:var(--teal)} 
 .e-eft{stroke:var(--ochre)} .e-coarse{stroke:var(--ochre);stroke-dasharray:1.5 3}
 .e-singular{stroke:var(--plum);stroke-dasharray:6 4} .e-contested{stroke:var(--plum);stroke-dasharray:8 3 2 3}
-.e-constitutive{stroke:var(--rule2)} .e-analogy{stroke:var(--ink3);stroke-dasharray:3 4}
+.e-constitutive{stroke:var(--ink3)} .e-analogy{stroke:var(--ink3);stroke-dasharray:3 4}
 .e-upward{stroke:var(--teal);stroke-dasharray:5 3}
 .maplist{margin-top:26px}
 
@@ -380,7 +420,8 @@ mjx-container[display="true"]{margin:0 !important}
       <div>
         <p class="sub">Cheatsheet atlas · physics → chemistry → biology → mind → society</p>
         <h1>The Reduction Ladder</h1>
-        <p>Fifty theories, from candidate quantum gravity to sociology by way of biophysics, complexity and network science. Each sheet carries its axioms, its hypotheses with their epistemic status, its predictions and whether they were made before or after the fact, the conventions it uses, a table defining every symbol and parameter with its unit, the core equations, how the theory was actually found, the experiments with their apparatus and numbers, a ledger of what is assumed, a worked example, and the relations running out of it — sorted by whether the limit is smooth, singular, an effective-theory decoupling, or a reduction claim that does not survive inspection.</p>
+        <p>Fifty theories, from candidate quantum gravity to sociology by way of biophysics, complexity and network science.</p>
+        <details class="about"><summary>What each sheet holds</summary><p>Each sheet carries its axioms, its hypotheses with their epistemic status, its predictions and whether they were made before or after the fact, the conventions it uses, a table defining every symbol and parameter with its unit, the core equations, how the theory was actually found, the experiments with their apparatus and numbers, a ledger of what is assumed, a worked example, and the relations running out of it — sorted by whether the limit is smooth, singular, an effective-theory decoupling, or a reduction claim that does not survive inspection.</p></details>
       </div>
       <div class="tools">
         <div class="tabs" role="tablist">
@@ -411,9 +452,22 @@ mjx-container[display="true"]{margin:0 !important}
     <button class="chip" id="symmore">Show more</button>
   </div>
   <div class="mapwrap" id="view-map">
-    <div class="maplegend" id="maplegend"></div>
-    <div class="mapscroll"><svg id="mapsvg" viewBox="0 0 1080 1130" role="img" aria-label="Map of inter-theory relations"></svg></div>
-    <div class="maplist" id="maplist"></div>
+    <div class="mapctl">
+      <label class="find"><span>Find a theory</span><input id="mapfind" type="search" autocomplete="off" spellcheck="false" placeholder="chemistry, evolution, logic"><span id="mapfound" aria-live="polite"></span></label>
+      <div class="kinds" id="mapkinds" role="group" aria-label="Show one kind of relation"></div>
+    </div>
+    <div class="mapgrid">
+      <div>
+        <div class="mapbar">
+          <label><input type="checkbox" id="mapall"> Show all lines at once</label>
+          <label hidden><input type="checkbox" id="maponly"> Hide unconnected theories</label>
+          <button class="chip" id="mapclear" data-clear hidden>Whole map</button>
+        </div>
+        <div class="mapstage" id="mapstage"><svg id="mapsvg" aria-hidden="true"></svg><div id="mapbands"></div></div>
+      </div>
+      <aside id="mappanel" aria-label="Relations in focus"></aside>
+    </div>
+    <details class="deep" id="mapallrels"><summary>All relations as a list</summary><div class="maplist" id="maplist"></div></details>
   </div>
   <div class="wrap foot" style="padding-left:0;padding-right:0">
     Downward arrows are not all the same animal. <em>Limit</em> means a regular expansion in a small dimensionless parameter; <em>singular</em> means the limit does not exist pointwise and the interesting physics lives where it fails; <em>EFT</em> means heavy degrees of freedom were integrated out, with a computable error; <em>coarse-grain</em> means degrees of freedom were averaged over; <em>constitutive</em> means composition rather than derivation; <em>contested</em> flags a standard textbook reduction claim that the literature does not support; <em>analogy</em> flags shared mathematics without any reduction relation at all; and one arrow runs <em>upward</em>.
@@ -498,6 +552,7 @@ mjx-container[display="true"]{margin:0 !important}
 <script src="sym-10.js"></script>
 <script src="symtok.js"></script>
 <script src="symview.js"></script>
+<script src="mapview.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
